@@ -2,8 +2,9 @@
    UTEC Garage · datos y componentes compartidos
    Edita aquí: horario, equipos, componentes, proyectos y preguntas.
    ===================================================================== */
-const HORARIO_CONFIRMADO=false; // pon true cuando completes HORARIO con el horario real
-const HORARIO={1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[9,13],0:null};
+// ✏️ HORARIO: edita solo estas dos líneas cuando cambie (por ejemplo en verano)
+const HORARIO_TXT='9:00 a. m. – 6:00 p. m.';
+const HORARIO_NOTA='Sujeto a cambios. Revisa siempre el horario en Affluences.';
 const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const RESERVA_URL='https://affluences.com/en/sites/makerspaces-utec';
 
@@ -39,6 +40,7 @@ const FAQ=[
 ['Acceso','¿Qué es UTEC Garage?','UTEC Garage es el laboratorio de prototipado y manufactura de la Universidad de Ingeniería y Tecnología (UTEC), donde los estudiantes pueden diseñar, fabricar y probar sus proyectos innovadores.'],
 ['Acceso','¿Quiénes pueden usar el laboratorio?','El laboratorio está abierto principalmente para estudiantes y docentes de UTEC, aunque también se realizan actividades de vinculación con colegios, empresas y la comunidad.'],
 ['Acceso','¿Dónde queda?','UTEC Garage tiene dos espacios: Garage L107, en el 1er piso de la Fase 2, y Garage Sótano -1, en la Fase 1 (Jr. Medrano Silva 165, Barranco, Lima).'],
+['Acceso','¿Cuál es el horario de atención?','De '+HORARIO_TXT+'. Es un horario sujeto a cambios (por ejemplo en verano): revisa siempre el horario en Affluences.'],
 ['Acceso','¿Puedo ir a estudiar o a una reunión?','No. UTEC Garage es un espacio para trabajos hands-on: no está permitido usarlo para estudiar temas teóricos, reuniones sociales o llamadas personales.'],
 ['Equipos','¿Qué tipo de equipos están disponibles?','Contamos con impresoras 3D, cortadoras láser, estaciones de soldadura, herramientas manuales, equipos de electrónica, y más recursos para apoyar proyectos multidisciplinarios. Mira el catálogo actualizado en la sección Equipos.'],
 ['Equipos','¿Necesito capacitación para usar las máquinas?','Sí. Para garantizar la seguridad, es obligatorio recibir una inducción antes de usar ciertas máquinas y herramientas especializadas.'],
@@ -54,7 +56,7 @@ const KB=[
 [['qué es','que es'],'UTEC Garage es el laboratorio de prototipado y manufactura de UTEC. <a href="nosotros.html">Conócenos</a>'],
 [['dónde','donde','ubic','piso','llegar','l107','sótano','sotano','fase'],'Tenemos dos espacios: <b>Garage L107</b> (1er piso, Fase 2) y <b>Garage Sótano -1</b> (Fase 1). <a href="nosotros.html#mapa">Ver ubicación</a>'],
 [['fablab','fab lab','l105','manufactura','l101','otro lab','complementari'],'Para otros equipos mira los <a href="equipos.html#labs">labs complementarios</a>: FabLab (L105) y Laboratorio de Manufactura (L101).'],
-[['hora','abierto','cierra','abre'],'Consulta el horario vigente escribiendo a garage@utec.edu.pe. Para mesas, mira la disponibilidad en <a href="'+RESERVA_URL+'" target="_blank">Affluences</a>.'],
+[['hora','abierto','cierra','abre'],'Atendemos de '+HORARIO_TXT+'. Es un horario sujeto a cambios: revisa siempre <a href="'+RESERVA_URL+'" target="_blank">Affluences</a>.'],
 [['reserv','mesa','espacio'],'Las mesas se reservan en <a href="'+RESERVA_URL+'" target="_blank">Affluences</a>. Antes debes aprobar la inducción de seguridad.'],
 [['docente','profesor'],'Los docentes piden componentes o herramientas por correo a garage@utec.edu.pe, indicando curso, fecha y horarios de recogida y retorno. <a href="solicitudes.html?f=docente">Ver detalles</a>'],
 [['présta','presta','pedir','arduino','componente','sacar','esp32','sensor'],'Acércate a un responsable con tu <b>carnet universitario vigente</b>. Los componentes se usan dentro de UTEC Garage. <a href="electronica.html">Arma tu lista</a>'],
@@ -129,10 +131,7 @@ function closeM(){if(!$('#modal').classList.contains('open'))return;$('#modal').
 /* horario */
 function status(){
  const hrs=$('#hours');
- if(!HORARIO_CONFIRMADO){if(hrs)hrs.innerHTML='<tr><td>Horario</td><td>Escríbenos a garage@utec.edu.pe</td></tr>';return}
- const d=new Date(),h=HORARIO[d.getDay()],x=d.getHours()+d.getMinutes()/60,on=!!h&&x>=h[0]&&x<h[1];
- $('#status').classList.add('show');$('#dot').className='dot'+(on?' on':'');$('#stxt').textContent=on?`Abierto hasta las ${h[1]}:00`:'Cerrado ahora';
- if(hrs)hrs.innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d.getDay()?'today':''}"><td>${DIAS[i]}</td><td>${HORARIO[i]?HORARIO[i][0]+':00 – '+HORARIO[i][1]+':00':'Cerrado'}</td></tr>`).join('')}
+ if(hrs)hrs.innerHTML=`<tr><td>Horario de atención</td><td>${HORARIO_TXT}</td></tr><tr><td colspan="2" style="text-align:left;font-size:.85rem;color:#777;border:0;padding-top:10px">${HORARIO_NOTA} <a href="${RESERVA_URL}" target="_blank" rel="noopener" style="color:#0a8fbf">Ver en Affluences</a></td></tr>`}
 status();
 
 /* chat de preguntas frecuentes */
