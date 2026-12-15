@@ -1,111 +1,57 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UTEC Garage</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre Nosotros · UTEC Garage</title>
+<meta name="description" content="UTEC Garage: laboratorio de innovación y prototipado de UTEC.">
+<link rel="stylesheet" href="css/styles.css">
 </head>
+<body data-page="nosotros">
+<main>
+<div class="pagehead"><div class="wrap"><a class=crumb href=index.html>← Inicio</a><br><h1>Sobre Nosotros</h1><p>El propósito y la gente detrás de UTEC Garage.</p></div></div>
 
-<body>
-    <header>
-        <nav class="navbar">
-            <img src="images/logoUTEC.png" alt="Logo UTEC" class="logo">
+<section class="blk"><div class="wrap">
+ <h2>Propósito</h2>
+ <p class="lead" style="margin-left:0;text-align:left;max-width:820px">UTEC Garage se caracteriza por ser un ambiente de libre acceso y material disponible, diseñado para impulsar la creatividad, la experimentación y la innovación entre los estudiantes. Contamos con equipos y herramientas que ayudan al desarrollo de proyectos hands-on.</p>
+ <h2 style="margin-top:34px">Valores</h2>
+ <div class="vals">
+  <div class="val"><b>Colaboración</b><p>Ideado para el trabajo en equipo y el aprendizaje compartido.</p></div>
+  <div class="val"><b>Innovación</b><p>Lugar donde se usa la creatividad para resolver problemas de manera original.</p></div>
+  <div class="val"><b>Responsabilidad</b><p>Se debe cuidar la seguridad, el orden y los recursos del laboratorio.</p></div>
+  <div class="val"><b>Inclusión</b><p>Es un espacio abierto para toda la comunidad.</p></div>
+ </div>
+</div></section>
 
-            <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+<section class="blk" id="equipo"><div class="wrap">
+ <h2>Nuestro equipo</h2>
+ <p class="lead" style="margin-left:0;text-align:left;max-width:820px">UTEC Garage forma parte de la Dirección de Infraestructura y Proyectos. Te atiende un equipo de responsables de laboratorio.</p>
+ <div class="team" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:720px">
+  <div class="person"><div class="av">R</div><div><b>Roy</b><p>Responsable Sr de Laboratorio</p></div></div>
+  <div class="person"><div class="av">3</div><div><b>Responsables de Laboratorio</b><p>Equipo Jr · te ayudan en el Garage</p></div></div>
+ </div>
+</div></section>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="equipos.html">Equipos</a></li>
-                <li><a href="electronica.html">Electrónica</a></li>
-                <li><a href="seguridad.html">Políticas de Seguridad</a></li>
-                <li><a href="nosotros.html">Sobre Nosotros</a></li>
-                <li><a href="https://affluences.com/en/sites/makerspaces-utec" class="btn-reservar">Reservar</a></li>
-            </ul>
-        </nav>
-    </header>
+<section class="blk w" id="contacto"><div class="wrap">
+ <h2 class="c">Contáctanos</h2>
+ <p class="lead c">¿Tienes dudas o sugerencias? Escríbenos y estaremos felices de ayudarte.</p>
+ <p class="c" style="margin-bottom:24px"><a class="btn pri" href="mailto:garage@utec.edu.pe">garage@utec.edu.pe</a></p>
+ <div class="two">
+  <div class="panel"><h3>Envíanos un mensaje</h3>
+   <form id="cform"><label>Tu nombre *</label><input id="cn" required autocomplete="name"><label>Mensaje *</label><textarea id="cm" rows="4" required></textarea><div class="err" id="cerr"></div><button class="btn pri" type="submit">Preparar correo</button></form></div>
+  <div class="panel" id="mapa"><h3>Dónde estamos</h3><div class="spaces" style="grid-template-columns:1fr;margin:0 0 12px;gap:8px"><div class="space"><b>Garage L107</b><span>1er piso · Fase 2</span></div><div class="space"><b>Garage Sótano -1</b><span>Sótano -1 · Fase 1</span></div></div><p style="color:#666;font-size:.88rem;margin-bottom:10px">Jirón Medrano Silva 165, Barranco, Lima</p><table class="hours" id="hours"></table>
+   <p style="font-size:.8rem;color:#888;margin-top:12px">Mapa: Garage L107</p><iframe class="map" style="margin-top:6px;height:240px" loading="lazy" title="Mapa" src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d487.5839293712685!2d-77.0210461951799!3d-12.134618636674974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2spe!4v1757613501765!5m2!1ses-419!2spe"></iframe></div>
+ </div>
+ <div class="next"><div><b>Preguntas frecuentes</b><p>Encuentra respuestas rápidas sobre el uso de UTEC Garage y sus servicios.</p></div><a class="btn pri" href="preguntas.html">Ver preguntas frecuentes</a></div>
+</div></section>
 
-    <main class="about-container">
-        <div style="display: flex; justify-content: center; padding-bottom: 15px;">
-            <img src="images/logoGarageUTEC.png" alt="Logo Garage" class="logo-garage" style="width: 40%;"><br><br>
-        </div>
-        
-        <!-- Sección en columnas -->
-        <div class="about-columns">
-          <section class="about-card proposito">
-            <h2>Propósito</h2>
-            <p style="text-align: justify;">UTEC Garage se caracteriza por ser un ambiente de libre acceso y material disponible, 
-                diseñado para impulsar la creatividad, la experimentación y la innovación entre los estudiantes.
-                 <br><br>
-                 Contamos con equipos y herramientas que ayudan al desarrollo de proyectos hands-on.</p>
-          </section>
-    
-          <section class="about-card valores">
-            <h2>Valores</h2>
-            <ul style="padding-left:20px;">
-              <li><strong>Colaboración:</strong> Ideado para el trabajo en equipo y el aprendizaje compartido.</li>
-              <li><strong>Innovación:</strong> Lugar donde se usa la creatividad para resolver problemas de manera original.</li>
-              <li><strong>Responsabilidad:</strong> Se debe cuidar la seguridad, el orden y los recursos del laboratorio.</li>
-              <li><strong>Inclusión:</strong> Es un espacio abierto para toda la comunidad.</li>
-            </ul>
-          </section>
-        </div>
-    
-        <!-- Bloques finales -->
-        <div class="about-actions">
-            <a href="mailto:utecgarage@utec.edu.pe" class="action-card">
-            <h3>📩 Contáctanos</h3>
-            <p>¿Tienes dudas o sugerencias? <br>Escríbenos y estaremos felices de ayudarte.</p>
-          </a>
-    
-          <a href="preguntas.html" class="action-card">
-            <h3>❓ Preguntas Frecuentes</h3>
-            <p>Encuentra respuestas rápidas sobre <br>el uso de UTEC Garage y sus servicios.</p>
-          </a>
-        </div>
-      </main>
+</main>
+<script src="js/app.js"></script>
+<script>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-logo">
-                <img src="images/logoUTEC.png" alt="Logo UTEC">
-                <p>UTEC Garage - Innovación y Prototipado</p>
-                <p>Jiron Medrano Silva 165, Barranco, Lima</p>
-            </div>
+$('#cform').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),m=$('#cm').value.trim();if(!n||!m){$('#cerr').textContent='Completa tu nombre y mensaje.';return}
+ location.href=`mailto:garage@utec.edu.pe?subject=${encodeURIComponent('Consulta desde la web de UTEC Garage')}&body=${encodeURIComponent('Nombre: '+n+'\n\n'+m)}`;toast('Se abrió tu correo. Solo falta enviarlo.')};
 
-            <div class="footer-links">
-                <h4>Enlaces</h4>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="equipos.html">Equipos</a></li>
-                    <li><a href="seguridad.html">Políticas de Seguridad</a></li>
-                    <li><a href="nosotros.html">Sobre Nosotros</a></li>
-                    <li><a href="preguntas.html">Preguntas Frecuentes</a></li><br></li>
-                    <li><a href="https://affluences.com/en/sites/makerspaces-utec" class="btn-reservar">Reservar</a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="footer-contact">
-                <h4>Contacto</h4>
-                <p>Email: <a href="mailto:utecgarage@utec.edu.pe" style="color: lightblue;">garage@utec.edu.pe</a></p>
-                <p>Responsables de Laboratorio: </p>
-                <ul style="padding-left: 20px;">
-                    <li><a href="mailto:rcastro@utec.edu.pe" style="color: lightblue;">rcastro@utec.edu.pe</a></li>
-                    <li><a href="mailto:avasqueze@utec.edu.pe" style="color: lightblue;">avasqueze@utec.edu.pe</a></li>
-                </ul><br>
-                <p> Departamento de Ingenieria Mecánica y de la Energía </p>
-
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>© 2025 UTEC Garage. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-    <script src="script.js"></script>
+</script>
 </body>
-
 </html>

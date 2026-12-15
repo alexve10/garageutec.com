@@ -1,277 +1,46 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UTEC Garage</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipos · UTEC Garage</title>
+<meta name="description" content="UTEC Garage: laboratorio de innovación y prototipado de UTEC.">
+<link rel="stylesheet" href="css/styles.css">
 </head>
+<body data-page="equipos">
+<main>
+<div class="pagehead"><div class="wrap"><a class=crumb href=index.html>← Inicio</a><br><h1>Equipos</h1><p>Para utilizar cualquiera de estos equipos, avisa siempre primero al Responsable de Laboratorio. Toca un equipo para ver su ficha.</p></div></div>
 
-<body>
-    <header>
-        <nav class="navbar">
-            <img src="images/logoUTEC.png" alt="Logo UTEC" class="logo">
+<section class="blk"><div class="wrap">
+ <div class="tools"><input class="search" id="q" type="search" placeholder="Buscar equipo, marca o modelo…" aria-label="Buscar"><div class="chips" id="chips"></div></div>
+ <div class="grid" id="grid"></div>
+ <p class="lead c" style="margin-top:26px;font-size:.95rem">¿Buscas otro equipo? Mira los <a href="#labs" style="color:#0a8fbf;font-weight:600">labs complementarios</a> más abajo.</p>
+ <div class="next"><div><b>¿Ya sabes qué máquina necesitas?</b><p>Avisa al responsable, ten tu EPP y tus módulos de seguridad listos.</p></div><div class="row-btns"><a class="btn pri" href="solicitudes.html?f=maquina">Cómo usar un equipo</a></div></div>
+</div></section>
+<section class="blk w" id="labs"><div class="wrap"><h2 class="c">Labs complementarios</h2><p class="lead c">Si lo que necesitas no está en el Garage, estos laboratorios de UTEC tienen otros equipos y servicios.</p><div class="labs" id="labgrid"></div></div></section>
 
-            <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+</main>
+<script src="js/app.js"></script>
+<script>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="equipos.html">Equipos</a></li>
-                <li><a href="electronica.html">Electrónica</a></li>
-                <li><a href="seguridad.html">Políticas de Seguridad</a></li>
-                <li><a href="nosotros.html">Sobre Nosotros</a></li>
-                <li><a href="https://affluences.com/en/sites/makerspaces-utec" class="btn-reservar">Reservar</a></li>
-            </ul>
-        </nav>
-    </header>
+let F=qs.get('c')||'Todos';
+const cats=['Todos',...new Set(EQ.map(e=>e.c))];if(!cats.includes(F))F='Todos';
+$('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===F?'on':''}" data-c="${c}">${c}</button>`).join('');
+$('#chips').onclick=e=>{const c=e.target.dataset.c;if(!c)return;F=c;$$('#chips .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));draw()};
+$('#q').oninput=draw;
+function draw(){const q=$('#q').value.toLowerCase().trim();
+ const L=EQ.filter(e=>(F==='Todos'||e.c===F)&&(e.n+' '+e.b+' '+e.m+' '+e.c).toLowerCase().includes(q));
+ $('#grid').innerHTML=L.map(e=>`<button class="card" data-id="${e.id}"><div class="ph">${eqPhoto(e)}</div><div class="bd"><div class="tags">${tagHTML(e.c)}<span class="lvl">${LV[e.lv]}</span></div><h3>${e.n}</h3><p>${e.d}</p><div class="meta">${e.b} · ${e.m}</div></div></button>`).join('')||'<p class="empty">No encontramos ese equipo. Prueba con otra palabra.</p>'}
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)openEq(c.dataset.id)};
+function openEq(id){const e=EQ.find(x=>x.id===id);if(!e)return;
+ openM(`<div class="mimg">${e.img?`<img src="img/${e.img}.jpg" alt="${e.n}">`:'Foto pendiente'}</div><div class="mc"><button class="x" onclick="closeM()" aria-label="Cerrar">✕</button><div class="tags">${tagHTML(e.c)}<span class="lvl">${LV[e.lv]}</span></div><h2>${e.n}</h2><p style="color:#555">${e.d}</p>
+ <dl class="spec"><dt>Marca</dt><dd>${e.b}</dd><dt>Modelo</dt><dd>${e.m}</dd><dt>Requisito</dt><dd>${e.mod}</dd><dt>EPP</dt><dd>${e.epp.length?e.epp.join(', '):'Ninguno especial'}</dd></dl>
+ <b style="font-size:.92rem">Antes de usarlo</b><ul class="tips">${e.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <div class="row-btns"><a class="btn pri sm" href="solicitudes.html?f=maquina&eq=${encodeURIComponent(e.n)}">Cómo usarlo</a><a class="btn sm" href="solicitudes.html?f=falla&eq=${encodeURIComponent(e.n)}">Reportar falla</a></div></div>`);
+ history.replaceState(null,'','#eq='+id)}
+function deep(){const m=location.hash.match(/eq=([\w-]+)/);if(m)openEq(m[1])}
+addEventListener('hashchange',deep);$('#labgrid').innerHTML=labsHTML();deep();draw();
 
-  <!-- Contenido principal -->
-  <main class="content">
-    <h1>Equipos del UTEC Garage</h1><br>
-    <p>Aquí podrás ver los equipos y herramientas disponibles en el laboratorio.</p>
-    <p>Recuerda que para utilizar <strong>cualquiera de estos equipos</strong>, deberás pedir primero permiso al
-      Responsable de Laboratorio. </p>
-
-    <section class="equipos">
-      <div class="equipo-card">
-        <h2>Estación de Soldadura</h2>
-        <span class="tag electronica">Electrónica</span>
-        <p>Herramienta para realizar trabajos de reparación y ensamblaje de circuitos electrónicos.</p>
-        <div class="equipo-img">
-          <img src="images/EstacionSoldadura.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Baku | <strong>Modelo:</strong> 601D</p>
-      </div>
-
-      <div class="equipo-card">
-        <h2>Fuente de Alimentación</h2>
-        <span class="tag electronica">Electrónica</span>
-        <p>Equipo para suministrar voltaje y corriente estables en pruebas y prototipos electrónicos.</p>
-        <div class="equipo-img">
-          <img src="images/FuenteAlimentacion.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Zifconn | <strong>Modelo:</strong> HY3005F</p>
-      </div>
-
-      <div class="equipo-card">
-        <h2>Generador de Funciones</h2>
-        <span class="tag electronica">Electrónica</span>
-        <p>Genera señales eléctricas de diferentes formas para el análisis de circuitos de prueba.</p>
-        <div class="equipo-img">
-          <img src="images/GeneradorFunciones.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Siglent | <strong>Modelo:</strong> SDG1025</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Multímetro Digital</h2>
-          <span class="tag electronica">Electrónica</span>
-        </div>
-        <p>Dispositivo de medición para voltaje, corriente y resistencia en circuitos eléctricos.</p>
-        <div class="equipo-img">
-          <img src="images/Multimetro.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Prasek | <strong>Modelo:</strong> PR-75</p>
-      </div>
-
-      <!-- Máquinas de Poder -->
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Taladro Inalámbrico</h2>
-          <span class="tag poder">Máquinas de Poder</span>
-        </div>
-        <p class="descripcion">Taladro portátil ideal para trabajos de montaje, perforación y prototipado.</p>
-        <div class="equipo-img">
-          <img src="images/TaladroInalambrico.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Makita | <strong>Modelo:</strong> HP457 DWE</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Taladro de Banco</h2>
-          <span class="tag poder">Máquinas de Poder</span>
-        </div>
-        <p class="descripcion">Taladro fijo de precisión para perforaciones en diversos materiales.</p>
-        <div class="equipo-img">
-          <img src="images/TaladroBanco.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Kaili | <strong>Modelo:</strong> TB4120L</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Taladro Fresador</h2>
-          <span class="tag poder">Máquinas de Poder</span>
-        </div>
-        <p class="descripcion">Máquina para realizar perforaciones, cortes precisos y fresado de piezas.</p>
-        <div class="equipo-img">
-          <img src="images/Amoladora.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Makita | <strong>Modelo:</strong> RT0700C</p>
-      </div>
-
-      <!-- Corte y prototipado -->
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Sierra Cinta de Mesa</h2>
-          <span class="tag corte">Corte</span>
-        </div>
-        <p class="descripcion">Sierra de banda ideal para cortes limpios en madera y metal.</p>
-        <div class="equipo-img">
-          <img src="images/SierraCintaMesa.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Makita | <strong>Modelo:</strong> LB1200F</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Sierra Cinta 4.5''</h2>
-          <span class="tag corte">Corte</span>
-        </div>
-        <p class="descripcion">Sierra robusta para corte continuo en diferentes materiales.</p>
-        <div class="equipo-img">
-          <img src="images/SierraCinta.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Maraga | <strong>Modelo:</strong> SC250</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Esmeril de Banco</h2>
-          <span class="tag poder">Máquinas de Poder</span>
-        </div>
-        <p class="descripcion">Máquina para desbastar, cortar, afilar y pulir una variedad de materiales.</p>
-        <div class="equipo-img">
-          <img src="images/EsmerilBanco.png" alt="Esmeril de Banco">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Makita | <strong>Modelo:</strong> GB602</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Multipropósito Dremel</h2>
-          <span class="tag prototipado"> Prototipado</span>
-        </div>
-        <p class="descripcion">Herramienta rotativa usado para diversas tareas como cortes, pulido, esmerilar y lijar.
-        </p>
-        <div class="equipo-img">
-          <img src="images/Dremel.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Dremel | <strong>Modelo:</strong> 4000</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Sierra Multiuso Dremel</h2>
-          <span class="tag prototipado"> Prototipado</span>
-        </div>
-        <p class="descripcion">Diseñada para cortes rápidos en madera, PVC y metal ligero.</p>
-        <div class="equipo-img">
-          <img src="images/SierraDremel.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Dremel | <strong>Modelo:</strong> 9050</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Amoladora</h2>
-          <span class="tag corte">Corte</span>
-        </div>
-        <p class="descripcion">Corte y desbaste de piezas metálicas y de concreto.</p>
-        <div class="equipo-img">
-          <img src="images/Amoladora.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Bosch | <strong>Modelo:</strong> GWS 15-125 CIE</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Sierra Caladora</h2>
-          <span class="tag corte">Corte</span>
-        </div>
-        <p class="descripcion">Sierra eléctrica para realizar cortes rectos con alta precisión en madera, plástico y
-          metal.</p>
-        <div class="equipo-img">
-          <img src="images/SierraCaladora.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Bosch | <strong>Modelo:</strong> GST 90 BE y GST 150 BCE</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Pistola de Calor</h2>
-          <span class="tag prototipado">Corte y Prototipado</span>
-        </div>
-        <p class="descripcion">Herramienta que genera aire caliente a altas temperaturas.</p>
-        <div class="equipo-img">
-          <img src="images/PistolaCalor.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Bosch | <strong>Modelo:</strong> GHG 660</p>
-      </div>
-
-      <div class="equipo-card">
-        <div class="equipo-header">
-          <h2>Impresora 3D</h2>
-          <span class="tag prototipado">Prototipado</span>
-        </div>
-        <p class="descripcion">Dispositivo para imprimir objetos tridimensionales de forma gradual a partir de un
-          diseño.</p>
-        <div class="equipo-img">
-          <img src="images/Impresora3D.png" alt="Estación de Soldadura">
-        </div>
-        <p class="marca-modelo"><strong>Marca:</strong> Ultimaker | <strong>Modelo:</strong> 2+</p>
-      </div>
-    </section>
-
-    <br><br><br><br>
-    <h2 style="text-align: center;">¿Estás buscando algún otro equipo?</h2>
-    <p style="text-align: center;">Puedes consultar al Laboratorio de Manufactura (L101) o FabLab (L105).</p>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-logo">
-        <img src="images/logoUTEC.png" alt="Logo UTEC">
-        <p>UTEC Garage - Innovación y Prototipado</p>
-        <p>Jiron Medrano Silva 165, Barranco, Lima</p>
-      </div>
-
-      <div class="footer-links">
-        <h4>Enlaces</h4>
-        <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="equipos.html">Equipos</a></li>
-          <li><a href="seguridad.html">Políticas de Seguridad</a></li>
-          <li><a href="nosotros.html">Sobre Nosotros</a></li>
-          <li><a href="preguntas.html">Preguntas Frecuentes</a></li><br></li>
-          <li><a href="https://affluences.com/en/sites/makerspaces-utec" class="btn-reservar">Reservar</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer-contact">
-        <h4>Contacto</h4>
-        <p>Email: <a href="mailto:utecgarage@utec.edu.pe" style="color: lightblue;">garage@utec.edu.pe</a></p>
-        <p>Responsables de Laboratorio: </p>
-        <ul style="padding-left: 20px;">
-          <li><a href="mailto:rcastro@utec.edu.pe" style="color: lightblue;">rcastro@utec.edu.pe</a></li>
-          <li><a href="mailto:avasqueze@utec.edu.pe" style="color: lightblue;">avasqueze@utec.edu.pe</a></li>
-        </ul><br>
-        <p> Departamento de Ingenieria Mecánica y de la Energía </p>
-
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2025 UTEC Garage. Todos los derechos reservados.</p>
-  </div>
-  <script src="script.js"></script>
-
-</footer>
-
+</script>
 </body>
-
 </html>

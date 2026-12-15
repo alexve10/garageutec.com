@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyectos · UTEC Garage</title>
+<meta name="description" content="UTEC Garage: laboratorio de innovación y prototipado de UTEC.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="proyectos">
+<main>
+<div class="pagehead"><div class="wrap"><a class=crumb href=index.html>← Inicio</a><br><h1>Proyectos hechos en el Garage</h1><p>Lo que la comunidad construye aquí. Publica el tuyo para que aparezca en esta galería.</p></div></div>
+
+<section class="blk"><div class="wrap">
+ <div class="tools"><div class="chips" id="chips"></div></div>
+ <div class="gal" id="gal"></div>
+ <div class="next"><div><b>¿Hiciste algo en el Garage?</b><p>Envíanos el nombre, una descripción corta y 1 a 3 fotos.</p></div><a class="btn pri" href="solicitudes.html?f=proyecto">Publicar mi proyecto</a></div>
+</div></section>
+
+</main>
+<script src="js/app.js"></script>
+<script>
+
+let F='Todos',likes=store.get('g_likes',{});
+const cats=['Todos',...new Set(GAL.map(g=>g.c))];
+$('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===F?'on':''}" data-c="${c}">${c}</button>`).join('');
+$('#chips').onclick=e=>{const c=e.target.dataset.c;if(!c)return;F=c;$$('#chips .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));draw()};
+function draw(){$('#gal').innerHTML=GAL.filter(g=>F==='Todos'||g.c===F).map(g=>`<div class="gi">${g.img?`<img src="img/${g.img}" alt="${g.t}">`:`<div class="art"><span>${g.t}</span></div>`}<button class="likes" data-t="${g.t}" aria-label="Me gusta">${likes[g.t]?'♥ Me gusta':'♡ Me gusta'}</button><div class="ov"><span class="tag">${g.c}</span><h4>${g.t}</h4><p>${g.a}</p></div></div>`).join('')+(F==='Todos'?'<a class="gi cta" href="solicitudes.html?f=proyecto" style="text-decoration:none"><b>Tu proyecto aquí</b><span style="color:#666;font-size:.88rem">Publícalo en 1 minuto</span><span class="btn pri sm">Publicar</span></a>':'')}
+$('#gal').onclick=e=>{const b=e.target.closest('.likes');if(!b)return;const t=b.dataset.t;likes[t]=!likes[t];store.set('g_likes',likes);draw()};
+draw();
+
+</script>
+</body>
+</html>

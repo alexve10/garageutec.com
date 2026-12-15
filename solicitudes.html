@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitudes · UTEC Garage</title>
+<meta name="description" content="UTEC Garage: laboratorio de innovación y prototipado de UTEC.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="solicitudes">
+<main>
+<div class="pagehead"><div class="wrap"><a class=crumb href=index.html>← Inicio</a><br><h1>Solicitudes</h1><p>Elige qué necesitas y mira qué hacer en cada caso.</p></div></div>
+
+<section class="blk"><div class="wrap fwrap">
+ <div class="hub" id="hub">
+  <button data-t="maquina"><b>Usar una máquina</b><small>Qué hacer cada vez que uses un equipo</small></button>
+  <button data-t="prestamo"><b>Préstamo de componentes</b><small>Arduino, sensores, motores…</small></button>
+  <button data-t="docente"><b>Préstamos para docentes</b><small>Componentes o herramientas</small></button>
+  <button data-t="falla"><b>Reportar una falla</b><small>Algo no funciona bien</small></button>
+  <button data-t="proyecto"><b>Publicar proyecto</b><small>Muéstralo en la galería</small></button>
+  <button data-t="encuesta"><b>Encuesta</b><small>¿Qué tal tu visita?</small></button>
+ </div>
+ <div class="panel" id="fpanel">
+  <div class="tp ind" id="t-maquina">
+   <div class="fhead"><h3>Usar una máquina</h3><span>Cada vez que uses un equipo</span></div>
+   <ol>
+    <li><div><b>Avisa siempre al responsable.</b> Antes de empezar, dile al responsable de laboratorio qué máquina vas a usar. Siempre, sin excepción.</div></li>
+    <li><div><b>Ten tus módulos de seguridad aprobados.</b> Cada máquina pide un módulo (lo ves en su ficha). <a href="seguridad.html#practica">Ver módulos</a></div></li>
+    <li><div><b>Usa siempre tu EPP.</b> Lentes, guantes y lo que indique cada equipo. <a href="seguridad.html#epp">Ver guía de EPP</a></div></li>
+    <li><div><b>Llena el formulario de uso de equipos.</b> Es uno solo para todos los equipos y se llena cada vez que uses uno. Escanea el QR o toca el botón.</div></li>
+   </ol>
+   <div class="qrbox">
+    <img src="img/qr-uso-equipos.png" alt="Código QR del formulario de uso de equipos" width="190" height="190">
+    <div><b>Formulario de uso de equipos</b><p>Escanéalo con tu celular o ábrelo directo desde aquí.</p><a class="btn pri" href="https://forms.gle/JiXxDLKbF2CeWqPC7" target="_blank" rel="noopener">Abrir formulario</a></div>
+   </div>
+  </div>
+  <div class="tp ind" id="t-prestamo">
+   <div class="fhead"><h3>Préstamo de componentes</h3><span>Para usar dentro de UTEC Garage</span></div>
+   <ol>
+    <li><div><b>Acércate a un responsable.</b> No hay formulario: el préstamo se pide en persona en UTEC Garage.</div></li>
+    <li><div><b>Lleva tu carnet universitario VIGENTE.</b> Sin carnet vigente no podemos prestarte componentes.</div></li>
+    <li><div><b>Úsalos dentro del espacio de UTEC Garage.</b> Devuélvelos al responsable cuando termines.</div></li>
+   </ol>
+   <div id="loanBox" class="loanbox" hidden><b>Tu lista de componentes</b><pre id="loanList"></pre><p>Muéstrasela al responsable cuando te acerques.</p><button type="button" class="btn sm" id="loanClr">Vaciar lista</button></div>
+   <p style="margin-top:14px"><a class="btn pri" href="electronica.html">Ver catálogo de componentes</a></p>
+  </div>
+  <div class="tp ind" id="t-docente">
+   <div class="fhead"><h3>Préstamos para docentes</h3><span>Se piden por correo</span></div>
+   <p>Para prestar algún componente o herramienta, envía un correo a <a href="mailto:garage@utec.edu.pe">garage@utec.edu.pe</a> con tu solicitud. Debe incluir:</p>
+   <ol>
+    <li><div><b>Curso</b> para el que lo necesitas.</div></li>
+    <li><div><b>Fecha</b> del préstamo.</div></li>
+    <li><div><b>Horario de recogida.</b></div></li>
+    <li><div><b>Horario de retorno.</b></div></li>
+   </ol>
+   <div class="alert"><b>Importante:</b> el docente queda a cargo del correcto uso y de cualquier incidente que ocurra durante el préstamo fuera de UTEC Garage.</div>
+   <p style="margin-top:14px"><a class="btn pri" id="mailDoc" href="#">Escribir el correo</a></p>
+  </div>
+  <form class="tp" id="t-falla" data-to="garage@utec.edu.pe" data-subj="Reporte de falla de equipo">
+   <div class="fhead"><h3>Reportar una falla</h3><span>Gracias por avisar</span></div>
+   <div class="row"><div><label>Equipo *</label><select name="Equipo" id="selFalla" required></select></div><div><label>Gravedad *</label><select name="Gravedad" required><option>Leve: funciona pero raro</option><option>Media: funciona mal</option><option>Alta: no usar, hay riesgo</option></select></div></div>
+   <label>¿Qué pasó? *</label><textarea name="Descripción" rows="3" required></textarea>
+   <label>Tu nombre (opcional)</label><input name="Reporta">
+   <div class="err"></div><button class="btn pri" type="submit">Preparar correo</button>
+  </form>
+  <form class="tp" id="t-proyecto" data-to="garage@utec.edu.pe" data-subj="Proyecto para la galería del Garage">
+   <div class="fhead"><h3>Publicar mi proyecto</h3><span>Adjunta 1 a 3 fotos en el correo</span></div>
+   <div class="row"><div><label>Nombre del proyecto *</label><input name="Proyecto" required></div><div><label>Autor(es) *</label><input name="Autores" required></div></div>
+   <div class="row"><div><label>Categoría *</label><select name="Categoría" required><option>Electrónica</option><option>Mecánica</option><option>Impresión 3D</option><option>Robótica</option><option>Arte y diseño</option><option>Talleres</option></select></div><div><label>Equipos usados</label><input name="Equipos"></div></div>
+   <label>Descripción corta *</label><textarea name="Descripción" rows="3" required></textarea>
+   <div class="err"></div><button class="btn pri" type="submit">Preparar correo</button>
+  </form>
+  <form class="tp" id="t-encuesta" data-to="garage@utec.edu.pe" data-subj="Encuesta de satisfacción UTEC Garage">
+   <div class="fhead"><h3>Encuesta de satisfacción</h3><span>Toma 20 segundos</span></div>
+   <label>¿Qué tal tu visita? *</label><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><input type="hidden" name="Calificación" id="starv">
+   <label>¿A qué viniste?</label><div class="emo" id="emo"><button type="button">Prototipar</button><button type="button">Soldar</button><button type="button">Imprimir 3D</button><button type="button">Pedir préstamo</button><button type="button">Taller o curso</button></div><input type="hidden" name="Actividad" id="emov">
+   <label>¿Qué mejorarías?</label><textarea name="Sugerencia" rows="2"></textarea>
+   <div class="err"></div><button class="btn pri" type="submit">Preparar correo</button>
+  </form>
+ </div>
+ <p class="c" style="margin-top:16px;color:#777;font-size:.85rem">¿Prefieres escribir directamente? <a href="nosotros.html#contacto" style="color:#0a8fbf">Ir a contacto</a></p>
+</div></section>
+
+</main>
+<script src="js/app.js"></script>
+<script>
+
+$('#selFalla').innerHTML='<option value="">Elige…</option>'+EQ.map(e=>`<option>${e.n}</option>`).join('');
+function tab(t){if(!$('#t-'+t))t='maquina';$$('#hub button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.tp').forEach(f=>f.classList.toggle('on',f.id==='t-'+t));history.replaceState(null,'','?f='+t)}
+$('#hub').onclick=e=>{const b=e.target.closest('button');if(b){tab(b.dataset.t);if(innerWidth<720)$('#fpanel').scrollIntoView({behavior:'smooth',block:'start'})}};
+tab(qs.get('f')||'maquina');
+if(qs.get('eq')){const v=qs.get('eq');['selFalla'].forEach(i=>{const s=$('#'+i);if([...s.options].some(o=>o.value===v))s.value=v})}
+function loanDraw(){const c=store.get('g_cart',{}),k=Object.keys(c);$('#loanBox').hidden=!k.length;$('#loanList').textContent=k.map(x=>'• '+x).join('\n')}
+loanDraw();$('#loanClr').onclick=()=>{store.set('g_cart',{});loanDraw()};
+const mailBody='Curso:\nFecha:\nHorario de recogida:\nHorario de retorno:\nComponentes o herramientas:\n\nComo docente, me hago responsable del correcto uso y de cualquier incidente durante el préstamo fuera de UTEC Garage.\n\nNombre:';
+$('#mailDoc').href='mailto:garage@utec.edu.pe?subject='+encodeURIComponent('Préstamo para docentes')+'&body='+encodeURIComponent(mailBody);
+$('#stars').onclick=e=>{const i=[...$('#stars').children].indexOf(e.target);if(i<0)return;$('#starv').value=i+1;[...$('#stars').children].forEach((s,j)=>s.classList.toggle('on',j<=i));$('#t-encuesta .err').textContent=''};
+$('#emo').onclick=e=>{if(e.target.tagName!=='BUTTON')return;e.target.classList.toggle('on');$('#emov').value=$$('#emo .on').map(b=>b.textContent).join(', ')};
+$$('form[data-to]').forEach(f=>{f.addEventListener('input',()=>f.querySelector('.err').textContent='');
+ f.onsubmit=ev=>{ev.preventDefault();const er=f.querySelector('.err');
+  if(f.id==='t-encuesta'&&!$('#starv').value){er.textContent='Elige una calificación con las estrellas.';return}
+  const body=[...new FormData(f)].filter(([k,v])=>v).map(([k,v])=>k+': '+v).join('\n');
+  location.href=`mailto:${f.dataset.to}?${f.dataset.cc?'cc='+f.dataset.cc+'&':''}subject=${encodeURIComponent(f.dataset.subj)}&body=${encodeURIComponent(body+'\n\n— Enviado desde la web de UTEC Garage')}`;
+  toast('Se abrió tu correo con la solicitud lista. Solo falta enviarlo.');}});
+
+</script>
+</body>
+</html>

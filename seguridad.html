@@ -1,366 +1,115 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UTEC Garage</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Políticas de Seguridad · UTEC Garage</title>
+<meta name="description" content="UTEC Garage: laboratorio de innovación y prototipado de UTEC.">
+<link rel="stylesheet" href="css/styles.css">
 </head>
+<body data-page="seguridad">
+<main>
+<div class="pagehead"><div class="wrap"><a class=crumb href=index.html>← Inicio</a><br><h1>Políticas de Seguridad</h1><p>Leer esta guía es requisito obligatorio para realizar la evaluación de seguridad, reservar espacios y acceder a los laboratorios.</p></div></div>
 
-<body>
-    <header>
-        <nav class="navbar">
-            <img src="images/logoUTEC.png" alt="Logo UTEC" class="logo">
+<div class="secnav"><div class="wrap"><div class="chips" id="sn">
+ <button class="chip" data-t="conducta">Conducta</button><button class="chip" data-t="epp">EPP</button><button class="chip" data-t="herramientas">Herramientas</button><button class="chip" data-t="emergencias">Emergencias</button><button class="chip" data-t="practica">Practicar</button>
+</div></div></div>
+<section class="blk"><div class="wrap" style="max-width:860px">
+ <h2>Medidas de prevención de accidentes en los laboratorios</h2>
+ <p class="lead" style="text-align:left;margin-left:0">Para garantizar un ambiente seguro en los laboratorios de UTEC, es fundamental seguir normas de respeto, seguridad, orden y limpieza. Esta guía está basada en el documento UTEC-SST-RGL-001, el cual garantiza las condiciones de seguridad y protección de la vida, integridad física y el bienestar de los colaboradores.</p>
+ <div class="row-btns" style="margin-bottom:16px"><button class="btn sm" id="openall">Abrir todo</button><button class="btn sm" id="closeall">Cerrar todo</button></div>
 
-            <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+ <details class="acc" id="conducta" open><summary>Comportamiento y desplazamiento en el laboratorio</summary><div class="accb"><ul>
+  <li>Desplázate con cuidado, atención y paciencia. <b>NUNCA</b> corras ni hagas movimientos bruscos.</li>
+  <li>No camines mientras usas audífonos, hablas por teléfono o miras la pantalla de tu celular. Mantente presente y atento a tu entorno.</li>
+  <li>Para comunicarte con alguien, acércate primero. No grites ni hables con volumen alto desde un extremo al otro del laboratorio.</li>
+  <li>Si necesitas escuchar música, hazlo ÚNICAMENTE mientras estás sentado y siempre con audífonos.</li>
+  <li>Evita cualquier tipo de juegos físicos o bromas pesadas, como empujones, arrancarse materiales o jugar con herramientas. Estas acciones pueden generar accidentes imprevistos.</li>
+  <li>NUNCA lances objetos a un compañero, sin importar su peso o tamaño. El movimiento y la velocidad pueden causar distracciones y provocar accidentes.</li>
+  <li>No realices actividades lúdicas en el laboratorio, como saltar soga con una extensión eléctrica o hacer malabares con cinta masking tape.</li></ul></div></details>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="equipos.html">Equipos</a></li>
-                <li><a href="electronica.html">Electrónica</a></li>
-                <li><a href="seguridad.html">Políticas de Seguridad</a></li>
-                <li><a href="nosotros.html">Sobre Nosotros</a></li>
-                <li><a href="https://affluences.com/en/sites/makerspaces-utec" class="btn-reservar">Reservar</a></li>
-            </ul>
-        </nav>
-    </header>
+ <details class="acc" id="uso"><summary>Uso del laboratorio y herramientas</summary><div class="accb"><ul>
+  <li>UTEC Garage es un espacio para trabajos hands-on. No está permitido su uso para estudiar temas teóricos, reuniones sociales o llamadas personales.</li>
+  <li>Siempre dirígete al encargado del taller antes de usar cualquier herramienta. Él te indicará los equipos de protección personal (EPP) necesarios y cómo utilizarlos de forma segura.</li>
+  <li>El préstamo de herramientas de poder es personal. Si te han prestado una herramienta, debes devolverla directamente al encargado o al lugar designado. No prestes herramientas a otros sin autorización.</li>
+  <li>Mantente concentrado en tu tarea. Una distracción puede provocar accidentes.</li></ul></div></details>
 
-    <!-- 🔹 Contenedor flexible para sidebar + contenido -->
-    <div class="page-layout">
-        <aside class="sidebar">
-            <h3 style="padding-bottom: 10px;">En esta página</h3>
-            <strong><a href="#intro">Medidas de Prevención de Accidentes en los Laboratorios</a></strong>
-            <ul style="padding-left: 20px;">
-                <li><a href="#section1">Comportamiento y Desplazamiento en el Laboratorio</a></li>
-                <li><a href="#section2">Uso del Laboratorio y Herramientas</a></li>
-                <li><a href="#section3">Manejo de Materiales y Residuos</a></li>
-                <li><a href="#section4">Responsabilidad y Reporte de Incidentes</a></li>
-            </ul>
-            <strong><a href="#section5">Equipos de Protección</a></strong>
-            <ul style="padding-left: 20px;">
-                <li><a href="#section6">Tipos de Epp y su uso adecuado</a></li>
-                <ul style="padding-left: 20px;">
-                    <li><a href="#sub1">Protección de Manos</a></li>
-                    <li><a href="#sub2">Protección Ocular y Facial</a></li>
-                    <li><a href="#sub3">Protección Corporal</a></li>
-                    <li><a href="#sub4">Protección Respiratoria</a></li>
-                    <li><a href="#sub5">Protección Auditiva</a></li>
-                </ul>
-                </li>
-            </ul>
-            <strong><a href="#section7">Procedimientos para el uso adecuado de herramientas</a></strong>
-            <ul style="padding-left: 20px;">
-                <li><a href="#sub6">Recomendaciones antes del iniciar el trabajo</a></li>
-                <li><a href="#sub7">Manejo de Herramientas Manuales</a></li>
-                <li><a href="#sub8">Manejo de Herramientas de Poder</a></li>
-                <li><a href="#sub9">Recomendaciones para finalizar el trabajo</a></li>
-            </ul>
+ <details class="acc" id="residuos"><summary>Manejo de materiales y residuos</summary><div class="accb"><ul>
+  <li>Si traes materiales para tu trabajo, asegúrate de retirar todos los residuos que generes. UTEC Garage no es un almacén ni un centro de reciclaje.</li>
+  <li>Evita dejar materiales abandonados, especialmente si son voluminosos, pesados o contaminantes. Lo que desechas será manejado por personal de mantenimiento y podría terminar en zonas de desmonte, afectando el medio ambiente.</li>
+  <li>Antes de traer un material, piensa en su correcta disposición final para minimizar el impacto ambiental.</li></ul></div></details>
 
-            <strong><a href="#section8">Pautas de Seguridad en Caso de Emergencias</a></strong>
+ <details class="acc" id="reporte"><summary>Responsabilidad y reporte de incidentes</summary><div class="accb"><ul>
+  <li>Al terminar, SIEMPRE deja la mesa y zona de trabajo limpia y ordenada, incluyendo regresando las herramientas prestadas a su lugar y desechando los residuos generados.</li>
+  <li>Sé consciente del uso del espacio: cuida el mobiliario, herramientas y equipos. Recuerda que UTEC Garage es un espacio abierto para toda la comunidad.</li>
+  <li>Si observas a alguien comportándose de manera inapropiada o peligrosa, repórtalo al encargado del laboratorio. Tu intervención puede prevenir accidentes, desde leves hasta situaciones graves o letales.</li></ul></div></details>
 
-        </aside>
+ <details class="acc" id="epp"><summary>Equipos de Protección Personal (EPP)</summary><div class="accb">
+  <p>Los EPP son dispositivos que previenen el contacto directo con peligros en el ambiente de trabajo. Su aprovisionamiento y uso es responsabilidad individual, y es crucial inspeccionarlos antes de cada uso para asegurar su buen estado. Los EPP no eliminan los riesgos, pero protegen y reducen la gravedad de posibles lesiones.</p>
+  <h4>Protección de manos</h4><ul><li>Guantes de cuero o badana: para manejo de herramientas de corte o potencia.</li><li>Guantes de nitrilo con palma recubierta: ideales para trabajos de precisión o corte.</li><li>Guantes de látex o nitrilo descartables: recomendados para manipulación de materiales químicos no reactivos. Evita usar dispositivos electrónicos después de haber manipulado sustancias con guantes.</li></ul><img loading="lazy" src="img/ProteccionManos.jpg" alt="">
+  <h4>Protección ocular y facial</h4><ul><li>Lentes de seguridad: protegen de polvo, luz excesiva y partículas.</li><li>Escudo facial: obligatorio para el uso de la amoladora.</li><li>Máscara de soldadura con filtro de luz: indispensable en trabajos de soldadura.</li></ul><img loading="lazy" src="img/ProteccionFacial.jpg" alt="">
+  <h4>Protección corporal</h4><ul><li><b>Ropa cerrada:</b> prenda indispensable para permanecer dentro del laboratorio. NO se permiten shorts, pantalones rasgados, tops o similar, sandalias ni zapatos abiertos.</li><li><b>Guardapolvo:</b> protege la ropa y debe ser blanco para detectar posibles derrames. Debe usarse dentro del laboratorio y retirarse al salir. No es obligatorio, pero sí necesario.</li><li><b>Delantal de cuero:</b> requerido para trabajos de soldadura.</li></ul><img loading="lazy" src="img/ProteccionCorporal.jpg" alt="">
+  <h4>Protección respiratoria</h4><ul><li>Mascarilla sencilla: suficiente para protegerse del polvo.</li><li>Mascarilla con filtro especializado: necesaria para vapores químicos o polvos finos.</li></ul><img loading="lazy" src="img/ProteccionBucal.jpg" alt="">
+  <h4>Protección auditiva</h4><ul><li>Es fundamental al operar equipos ruidosos por períodos prolongados.</li></ul>
+  <div class="callout"><b>Regla general:</b> si debes elevar la voz para hablar en el laboratorio, necesitas protección auditiva.</div>
+ </div></details>
 
-        <!-- Contenido principal -->
-        <main class="contentSeguridad">
+ <details class="acc" id="herramientas"><summary>Uso adecuado de herramientas manuales y de poder</summary><div class="accb">
+  <p>Una herramienta es un objeto elaborado que sirve como extensión del cuerpo de quien lo usa para facilitar una tarea mecánica que sin ella no se podría realizar o sería muy difícil.</p>
+  <ul><li><b>Herramientas de mano:</b> requieren únicamente fuerza manual. Ejemplos: wincha, alicate, martillo, destornillador plano y estrella, cuchilla.</li></ul><img loading="lazy" src="img/HerramientasManuales.jpg" alt="">
+  <ul><li><b>Herramientas de poder:</b> requieren energía eléctrica, hidráulica o neumática. Ejemplos: sierra de corte, taladro, amoladora.</li></ul><img loading="lazy" src="img/HerramientasPoder.jpg" alt="">
+  <h4>Antes de iniciar el trabajo</h4><ul><li>Inspeccionar visualmente las herramientas junto con el facilitador.</li><li>Consultar y recibir instrucciones antes de operar una herramienta. No proceder sin capacitación.</li><li>Asegurarse de contar con el EPP adecuado. En caso contrario, notificar al encargado.</li></ul>
+  <h4>Manejo de herramientas manuales</h4><ul><li>Transportarlas de forma segura, protegiendo filos y puntas.</li><li>Usarlas únicamente para su propósito original.</li><li>Medidas preventivas:<ul><li>Mantener orden y limpieza en su almacenamiento.</li><li>No transportar herramientas en los bolsillos ni llevar muchas en la mano.</li><li>Usar EPP y reportar desperfectos.</li><li>No improvisar usos con herramientas.</li></ul></li></ul>
+  <h4>Manejo de herramientas de poder</h4><ul><li>Verificar que las herramientas y accesorios estén en buen estado.</li><li>Evitar extensiones unidas con cinta aislante.</li><li>Proteger los cables de cortes, quemaduras o aplastamientos.</li><li>Sujetar la herramienta con ambas manos durante su uso.</li><li>No usar herramientas eléctricas con ropa suelta, accesorios colgantes o cabello suelto.</li></ul><img loading="lazy" src="img/SenalesVisuales.jpg" alt="">
+  <h4>Al finalizar el trabajo</h4><ul><li>Retornar las herramientas ordenadas y limpias.</li><li>Notificar cualquier percance al encargado.</li><li>Dejar el área de trabajo limpia y ordenada.</li><li>Reportar el fin del trabajo al responsable del laboratorio.</li></ul>
+ </div></details>
 
-            <h1>Riesgos y Seguridad</h1><br>
-            <h2 id="intro">Medidas de Prevención de Accidentes en los Laboratorios</h2>
+ <details class="acc" id="emergencias"><summary>Pautas en caso de emergencias</summary><div class="accb"><ul>
+  <li>Reconoce tu espacio de trabajo, identifica las rutas de evacuación y las salidas de emergencia.</li>
+  <li>Comunica de inmediato al encargado en caso de accidente.</li>
+  <li>Si no hubiera un encargado, llama de inmediato al anexo correspondiente.</li>
+  <li>No obstruyas el paso peatonal para evitar tropiezos.</li></ul>
+  <p>Cuatro medidas de prevención que nos ayudan a reducir el riesgo de accidentes: la actitud del estudiante frente al trabajo, el uso adecuado del EPP, las recomendaciones para el uso de herramientas y las pautas de seguridad en caso de emergencias.</p></div></details>
+</div></section>
 
-            <p>Para garantizar un ambiente seguro en los laboratorios de UTEC, es
-                fundamental seguir normas de respeto, seguridad, orden y limpieza.
-                A continuación, se detallan las pautas generales que debes cumplir
-                para prevenir accidentes y mantener un entorno seguro. <br><br>
-                Leer esta guía es <strong><u>requisito obligatorio</u></strong> para realizar la evaluación de
-                seguridad, reservar espacios y el acceso a los laboratorios. Esta guía
-                está basada en el documento UTEC-SST-RGL-001, el cual garantiza
-                las condiciones de seguridad y protección de la vida, integridad física y el bienestar
-                de los colaboradores.</p><br>
-            <h3 id="section1">COMPORTAMIENTO Y DESPLAZAMIENTO EN EL LABORATORIO</h3>
-            <ul style="padding-left:20px">
-                <li> Desplázate con <strong>cuidado</strong>, atención y paciencia. <strong>NUNCA</strong> <i>corras ni
-                        hagas movimientos bruscos</i>.</li>
-                <li>No camines mientras usas <strong>audífonos</strong>, hablas por <strong>teléfono</strong> o miras
-                    la <strong>pantalla</strong> de tu celular. <i>Mantente presente y atento a tu entorno</i>.</li>
-                <li>Para comunicarte con alguien, <strong>acércate primero</strong>. No grites ni
-                    hables con volumen alto desde un extremo al otro del laboratorio.</li>
-                <li>Si necesitas escuchar música, hazlo <strong>ÚNICAMENTE</strong> mientras estás
-                    sentado y siempre con audífonos.</li>
-                <li><strong>Evita</strong> cualquier tipo de juegos físicos o bromas pesadas, como
-                    empujones, arrancarse materiales o jugar con herramientas. <u><i>Estas
-                            acciones pueden generar accidentes imprevistos</i></u>.</li>
-                <li><strong>NUNCA</strong> lances objetos a un compañero, sin importar su peso o
-                    tamaño. <i>El movimiento y la velocidad pueden causar distracciones
-                        y provocar accidentes</i>.</li>
-                <li>No realices actividades lúdicas en el laboratorio, como saltar soga
-                    con una extensión eléctrica o hacer malabares con cinta masking
-                    tape.</li>
-            </ul><br>
-            <h3 id="section2">USO DEL LABORATORIO Y HERRAMIENTAS</h3>
-            <ul style="padding-left:20px">
-                <li>UTEC Garage es un espacio para trabajos hands-on. <strong>No está
-                        permitido</strong> su uso para estudiar temas teóricos, reuniones sociales o
-                    llamadas personales.</li>
-                <li><strong>Siempre</strong> dirígete al encargado del taller antes de usar cualquier
-                    herramienta. Él te indicará los equipos de protección personal (EPP)
-                    necesarios y cómo utilizarlas de forma segura.</li>
-                <li>El préstamo de herramientas de poder es <strong>personal</strong>. Si te han
-                    prestado una herramienta, debes devolverla directamente al
-                    encargado o al lugar designado. <u><i>No prestes herramientas a otros
-                            sin autorización</i></u>.</li>
-                <li>Mantente <strong>concentrado</strong> en tu tarea. <i>Una distracción puede provocar
-                        accidentes</i>.</li>
-            </ul><br>
-            <h3 id="section3">MANEJO DE MATERIALES Y RESIDUOS</h3>
-            <ul style="padding-left: 20px">
-                <li>Si traes materiales para tu trabajo, <strong>asegúrate</strong> de retirar todos los
-                    residuos que generes. <u>UTEC Garage <strong>no</strong> es un almacén ni un centro
-                        de reciclaje</u>.</li>
-                <li>Evita dejar materiales abandonados, especialmente si son
-                    voluminosos, pesados o contaminantes. <i>Lo que desechas será
-                        manejado por personal de mantenimiento y podría terminar en
-                        zonas de desmonte, afectando el medio ambiente</i>.</li>
-                <li>Antes de traer un material, piensa en su correcta disposición final
-                    para minimizar el impacto ambiental.</li>
-            </ul><br>
+<section class="blk w" id="practica"><div class="wrap">
+ <h2 class="c">Practica antes de la evaluación</h2>
+ <p class="lead c">Un repaso rápido de lo más importante. No reemplaza la evaluación oficial.</p>
+ <div class="two">
+  <div class="panel"><h3>Checklist de EPP</h3><p style="color:#666;font-size:.9rem;margin-bottom:12px">Toca lo que llevas puesto: <b id="eppn">0/6</b></p>
+   <div class="epp" id="eppl"></div><div class="prog"><i id="eppbar" style="width:0"></i></div><p id="eppmsg" style="font-size:.9rem;color:#666">Completa tu EPP antes de usar herramientas de poder.</p></div>
+  <div class="panel quiz"><h3>Mini simulacro</h3><div class="prog"><i id="qbar" style="width:0"></i></div><div id="qbox"></div></div>
+ </div>
+ <div class="panel" style="margin-top:22px"><h3>Módulos de certificación</h3><p style="color:#666;font-size:.9rem;margin-bottom:12px">Cada módulo habilita un grupo de máquinas.</p>
+  <div class="mods" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+   <div class="mod"><div class="n">MÓDULO 1</div><h4>Herramientas de corte</h4><p>Sierras, caladora, amoladora.</p></div>
+   <div class="mod"><div class="n">MÓDULO 2</div><h4>Perforado y fresado</h4><p>Taladros y fresadora.</p></div>
+   <div class="mod"><div class="n">MÓDULO 3</div><h4>Desbaste y acabado</h4><p>Esmeril, Dremel, lijado.</p></div>
+   <div class="mod"><div class="n">MÓDULO</div><h4>Soldadura electrónica</h4><p>Estación de soldadura.</p></div>
+  </div></div>
+ <div class="next"><div><b>¿Ya leíste la guía?</b><p>Siguiente paso: reserva tu mesa y mira los equipos.</p></div><div class="row-btns"><a class="btn pri" href="https://affluences.com/en/sites/makerspaces-utec" target="_blank" rel="noopener">Reservar mesa</a><a class="btn" href="equipos.html">Ver equipos</a></div></div>
+</div></section>
 
-            <h3 id="section4">RESPONSABILIDAD Y REPORTE DE INCIDENTES</h3>
-            <ul style="padding-left:20px">
-                <li>Al terminar, <strong>SIEMPRE</strong> deja la mesa y zona de trabajo limpia y
-                    ordenada, incluyendo regresando las herramientas prestadas a su
-                    lugar y desechando los residuos generados.</li>
-                <li><strong><u>Sé consciente del uso del espacio</u></strong> cuida el mobiliario, herramientas
-                    y equipos. Recuerda que UTEC Garage es un espacio abierto para
-                    toda la comunidad.</li>
-                <li>Si observas a alguien comportándose de manera inapropiada o
-                    peligrosa, <strong>repórtalo al encargado del laboratorio</strong>. <i>Tu intervención
-                        puede prevenir accidentes, desde leves hasta situaciones graves o
-                        letales</i>.</li>
-            </ul><br>
-            <hr style="width: 70%; margin: auto;"><br>
+</main>
+<script src="js/app.js"></script>
+<script>
 
-            <h2>Equipos de Protección Personal (EPP)</h2>
-            <p>Los Equipos de Protección Personal (EPP) son dispositivos que
-                previenen el contacto directo con peligros en el ambiente de
-                trabajo. Su aprovisionamiento y uso es <strong>responsabilidad individual</strong>, y
-                es crucial inspeccionarlos antes de cada uso para asegurar su buen
-                estado.
-                Los EPPs <strong>no eliminan</strong> los riesgos, pero protegen y reducen la
-                gravedad de posibles lesiones. Por ello, su uso es parte de un plan
-                preventivo que garantiza la seguridad en el laboratorio.
-            </p><br>
+const accs=$$('details.acc');
+function openHash(){const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(!el)return;if(el.tagName==='DETAILS')el.open=true;setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+$('#sn').onclick=e=>{const t=e.target.dataset.t;if(!t)return;history.replaceState(null,'','#'+t);openHash()};
+$('#openall').onclick=()=>accs.forEach(a=>a.open=true);$('#closeall').onclick=()=>accs.forEach(a=>a.open=false);
+addEventListener('hashchange',openHash);openHash();
+const EPP=[['Lentes'],['Guantes'],['Prot. auditiva'],['Ropa cerrada'],['Calzado cerrado'],['Cabello recogido']];let on=new Set();
+$('#eppl').innerHTML=EPP.map((e,i)=>`<div data-i="${i}"><b>✓</b>${e[0]}</div>`).join('');
+$('#eppl').onclick=ev=>{const d=ev.target.closest('[data-i]');if(!d)return;const i=d.dataset.i;on.has(i)?on.delete(i):on.add(i);d.classList.toggle('on');const n=on.size;$('#eppn').textContent=n+'/6';$('#eppbar').style.width=n/6*100+'%';$('#eppmsg').innerHTML=n===6?'<b style="color:#2e9d4f">¡Listo! Ya puedes trabajar de forma segura.</b>':'Completa tu EPP antes de usar herramientas de poder.'};
+const Q=[['La nota mínima de la inducción es…',['10 de 20','14 de 20','18 de 20'],1],['¿Cuándo puedes escuchar música en el Garage?',['Siempre, con parlante','Solo sentado y con audífonos','Nunca'],1],['¿Qué hay que evitar al usar herramientas eléctricas?',['Ropa suelta y cabello suelto','Sujetar con ambas manos','Revisar los cables'],0],['Necesitas hablar con alguien al otro lado del laboratorio. ¿Qué haces?',['Le gritas','Te acercas primero','Le lanzas algo'],1],['¿Para qué NO se puede usar el Garage?',['Prototipar','Soldar circuitos','Estudiar teoría o reuniones sociales'],2],['Para usar la amoladora es obligatorio…',['Escudo facial','Audífonos con música','Guantes de nitrilo descartables'],0],['Para sacar un componente fuera del laboratorio necesitas…',['Solo tu carnet','Correo de autorización del profesor','Nada'],1]];
+let qi=0,qsc=0;
+function drawQ(){$('#qbar').style.width=qi/Q.length*100+'%';
+ if(qi>=Q.length){const ok=qsc/Q.length>=.7;$('#qbox').innerHTML=`<div class="c" style="padding:14px 0"><h3 style="font-size:1.6rem">${qsc} de ${Q.length}</h3><p style="color:#666;margin:6px 0 14px">${ok?'¡Vas bien encaminado para la evaluación oficial!':'Repasa la guía de arriba e inténtalo otra vez.'}</p><button class="btn pri" id="rt">Reintentar</button></div>`;$('#rt').onclick=()=>{qi=0;qsc=0;drawQ()};return}
+ const q=Q[qi];$('#qbox').innerHTML=`<p style="color:#888;font-size:.8rem">Pregunta ${qi+1} de ${Q.length}</p><p class="q">${q[0]}</p>`+q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');
+ $$('#qbox .opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('#qbox .opt').forEach(x=>x.disabled=true);b.classList.add(i===q[2]?'ok':'no');$$('#qbox .opt')[q[2]].classList.add('ok');if(i===q[2])qsc++;setTimeout(()=>{qi++;drawQ()},950)})}
+drawQ();
 
-            <h3> TIPOS DE EPP Y SU USO ADECUADO</h3>
-            <h4 id="sub1">Protección de Manos</h4>
-            <p>
-                Dependiendo del tipo de actividad, los guantes pueden ser:
-            <ul style="padding-left: 20px">
-                <li><u>Guantes de cuero o badana</u>: para manejo de herramientas de
-                    corte o potencia<sup>1</sup>.</li>
-                <li><u>Guantes de nitrilo con palma recubierta</u>: ideales para trabajos de
-                    precisión o corte<sup>2</sup>.</li>
-                <li><u>Guantes de látex o nitrilo descartables</u>: recomendados para
-                    manipulación de materiales químicos no reactivos. Evita usar
-                    dispositivos electrónicos después de haber manipulado sustancias
-                    con guantes<sup>3</sup>.</li>
-            </ul>
-            </p>
-            <img src="images/ProteccionManos.png" alt="Equipo de Protección Personal" class="img-center">
-
-
-            <h4 id="sub2">Protección Ocular y Facial</h4>
-            <p>
-            <ul style="padding-left: 20px">
-                <li><u>Lentes de seguridad</u>: protegen de polvo, luz excesiva y partículas<sup>1</sup>.</li>
-                <li><u>Escudo facial</u>: obligatorio para el uso de la amoladora<sup>2</sup>.</li>
-                <li><u>Máscara de soldadura con filtro de luz</u>: indispensable en trabajos de
-                    soldadura<sup>3</sup>.</li>
-            </ul>
-            </p>
-            <img src="images/ProteccionFacial.png" alt="Equipo de Protección Personal" class="img-center">
-
-
-            <h4 id="sub3">Protección Corporal</h4>
-            <p>
-            <ul style="padding-left: 20px">
-                <li><u>Ropa cerrada</u>: Prenda indispensable para permanecer dentro del
-                    laboratorio. <u><strong>NO</strong> se permiten shorts, pantalones rasgados, tops o
-                        similar, bividí o similar, sandalias, zapatos abiertos</u>.</li>
-                <li><u>Guardapolvo</u>: Protege la ropa y debe ser blanco para detectar
-                    posibles derrames. Debe usarse dentro del laboratorio y retirarse al
-                    salir. No es un elemento obligatorio, pero sí necesario.</li>
-                <li><u>Delantal de cuero</u>: requerido para trabajos de soldadura.</li>
-            </ul>
-            </p><br>
-            <img src="images/ProteccionCorporal.png" alt="Equipo de Protección Personal" class="img">
-
-            <h4 id="sub4">Protección Respiratoria</h4>
-            <p>
-            <ul style="padding-left: 20px">
-                <li><u>Mascarilla sencilla</u>: suficiente para protegerse del polvo.</li>
-                <li><u>Mascarilla con filtro especializado</u>: necesaria para vapores químicos
-                    o polvos finos.</li>
-            </ul>
-            </p>
-            <img src="images/ProteccionBucal.png" alt="Equipo de Protección Personal" class="img-center">
-
-            <h4 id="sub5">Protección Auditiva</h4>
-            <p>
-            <ul style="padding-left: 20px">
-                <li>Es fundamental al operar equipos ruidosos por períodos
-                    prolongados.</li>
-                <li><u>Regla general</u>: si debes elevar la voz para hablar en el laboratorio,
-                    necesitas protección auditiva.</li>
-            </ul>
-            </p><br>
-            <hr style="width: 70%; margin: auto;"><br>
-
-            <h2 id="section7">Conoce y Seguir los Procedimientos para el uso adecuado de herramientas manuales y de
-                potencia</h2>
-            <p>Una herramienta es un objeto elaborado que sirve como extensión
-                del cuerpo de quien lo usa para <strong>permitir</strong> o <strong>facilitar</strong> una tarea
-                mecánica que sin ella no se podría realizar o sería muy difícil. Las
-                herramientas se diseñan y fabrican para cumplir uno o más
-                propósitos específicos, por lo que son artefactos con una función
-                técnica.<br><br>
-            <ul style="padding-left: 20px">
-                <li><strong>Herramientas de mano:</strong> requieren únicamente fuerza manual para
-                    su funcionamiento. <u>Ejemplos</u>: <i>wincha, alicate, martillo,
-                        destornillador plano y estrella, cuchilla</i>.</li>
-                <img src="images/HerramientasManuales.png" alt="Equipo de Protección Personal" class="img">
-
-                <li><strong>Herramientas de poder:</strong> requieren energía eléctrica, hidráulica o
-                    neumática. <u>Ejemplos</u>: <i>sierra de corte, taladro, amoladora</i>.</li>
-                <img src="images/HerramientasPoder.png" alt="Equipo de Protección Personal" class="img">
-
-            </ul>
-            </p><br>
-
-            <h4 id="sub6">RECOMENDACIONES ANTES DE INICIAR EL TRABAJO</h4>
-            <p>
-            <ul style="padding-left: 20px">
-                <li>Inspeccionar visualmente las herramientas junto con el facilitador.</li>
-                <li>Consultar y recibir instrucciones antes de operar una herramienta.
-                    No proceder sin capacitación.</li>
-                <li>Asegurarse de contar con el EPP adecuado. En caso contrario,
-                    notificar al encargado.</li>
-            </ul>
-            </p><br>
-
-            <h4 id="sub7">MANEJO DE HERRAMIENTAS MANUALES</h4>
-            <p>
-            <ul style="padding-left: 20px">
-                <li>Transportarlas de forma segura, protegiendo filos y puntas.</li>
-                <li>Usarlas únicamente para su propósito original.</li>
-                <li><u>Medidas preventivas</u>:</li>
-                <ul style="padding-left: 20px">
-                    <li>Mantener orden y limpieza en su almacenamiento.</li>
-                    <li>No transportar herramientas en los bolsillos ni llevar muchas en
-                        la mano.</li>
-                    <li>Usar EPP y reportar desperfectos.</li>
-                    <li>No improvisar usos con herramientas.</li>
-                </ul>
-            </ul>
-            </p><br>
-
-            <h4 id="sub8">MANEJO DE HERRAMIENTAS DE PODER</h4>
-            <p>
-            <ul style="padding-left: 20px">
-                <li>Verificar que las herramientas y accesorios estén en buen estado.</li>
-                <li>Evitar extensiones unidas con cinta aislante.</li>
-                <li>Proteger los cables de cortes, quemaduras o aplastamientos.</li>
-                <li>Sujetar la herramienta con ambas manos durante su uso.</li>
-                <li>No usar herramientas eléctricas con ropa suelta, accesorios
-                    colgantes, cabello suelto.</li>
-            </ul>
-            </ul>
-            </p>
-            <img src="images/SenalesVisuales.png" alt="Equipo de Protección Personal" class="img-small">
-            <br>
-
-            <h4 id="sub9">RECOMENDACIONES PARA FINALIZAR EL TRABAJO</h4>
-            <p>
-            <ul style="padding-left: 20px">
-                <li>Retornar las herramientas <u>ordenadas y limpias</u>.</li>
-                <li>Notificar cualquier <u>percance</u> al encargado.</li>
-                <li>Dejar el área de trabajo <strong>limpia</strong> y <strong>ordenada</strong>.</li>
-                <li>Reportar el fin del trabajo al responsable del laboratorio.</li>
-            </ul>
-            </ul>
-            </p><br>
-            <hr style="width: 70%; margin: auto;"><br>
-            <h2 id="section8">Pautas de Seguridad Importantes en Caso de Emergencias</h2>
-            <p>
-            <ul style="padding-left: 20px">
-                <li>Reconoce tu espacio de trabajo, identifica las rutas de
-                    evacuación y las salidas de emergencia.</li>
-                <li>Comunica de <strong>inmediato</strong> al encargado en caso de accidente.</li>
-                <li>Si no hubiera un encargado, llama de inmediato al anexo
-                    correspondiente.</li>
-                <li>No obstruyas el paso peatonal para evitar tropiezos.</li>
-            </ul><br>
-
-            <div
-                style="border-radius: 15px; padding: 30px; width: 100%; height: auto; background-color: rgb(199, 231, 255);">
-
-
-                Hemos revisado <strong>cuatro medidas de prevención</strong> que nos ayudarán a reducir el riesgo de
-                accidentes en los laboratorios:
-                <ol style="padding-left: 20px">
-                    <li>Actitud del estudiante frente al trabajo en los laboratorios de la
-                        universidad.</li>
-                    <li>Uso adecuado del equipo de protección personal.</li>
-                    <li>Recomendaciones para el uso de herramientas en los
-                        laboratorios.</li>
-                    <li>Pautas de seguridad importantes en caso de emergencias.</li>
-                </ol>
-            </div>
-            </p><br>
-
-
-
-
-        </main>
-    </div>
-
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-logo">
-                <img src="images/logoUTEC.png" alt="Logo UTEC">
-                <p>UTEC Garage - Innovación y Prototipado</p>
-                <p>Jiron Medrano Silva 165, Barranco, Lima</p>
-            </div>
-
-            <div class="footer-links">
-                <h4>Enlaces</h4>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="equipos.html">Equipos</a></li>
-                    <li><a href="seguridad.html">Políticas de Seguridad</a></li>
-                    <li><a href="nosotros.html">Sobre Nosotros</a></li><br>
-                    <li><a href="https://affluences.com/en/sites/makerspaces-utec" class="btn-reservar">Reservar</a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="footer-contact">
-                <h4>Contacto</h4>
-                <p>Email: <a href="mailto:utecgarage@utec.edu.pe" style="color: lightblue;">garage@utec.edu.pe</a></p>
-                <p>Responsables de Laboratorio: </p>
-                <ul style="padding-left: 20px;">
-                    <li><a href="mailto:rcastro@utec.edu.pe" style="color: lightblue;">rcastro@utec.edu.pe</a></li>
-                    <li><a href="mailto:avasqueze@utec.edu.pe" style="color: lightblue;">avasqueze@utec.edu.pe</a></li>
-                </ul><br>
-                <p> Departamento de Ingenieria Mecánica y de la Energía </p>
-
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>© 2025 UTEC Garage. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-    <script src="script.js"></script>
+</script>
 </body>
-
 </html>

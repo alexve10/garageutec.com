@@ -1,151 +1,105 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UTEC Garage</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTEC Garage</title>
+<meta name="description" content="UTEC Garage: laboratorio de innovación y prototipado de UTEC.">
+<link rel="stylesheet" href="css/styles.css">
 </head>
+<body data-page="index">
+<main>
 
-<body>
-    <header>
-        <nav class="navbar">
-            <img src="images/logoUTEC.png" alt="Logo UTEC" class="logo">
+<div class="herowrap">
+ <div class="hero" id="hero">
+  <img src="img/hero.jpg" alt="Tablero de herramientas de UTEC Garage" width="1600" height="839">
+  <button class="hs" data-k="sierra" style="left:53.1%;top:21.4%;width:33%;height:20.5%" aria-label="Sierra"><i class="box"></i><i class="pin">+</i><span class="lbl">Sierra · Corte</span></button>
+  <button class="hs" data-k="taladro" style="left:86.2%;top:30.5%;width:19.6%;height:32%" aria-label="Taladro"><i class="box"></i><i class="pin">+</i><span class="lbl">Taladro · Máquinas</span></button>
+  <button class="hs" data-k="destornillador" style="left:7.8%;top:51.2%;width:7%;height:43.8%" aria-label="Destornillador"><i class="box"></i><i class="pin">+</i><span class="lbl">Destornillador · Electrónica</span></button>
+  <button class="hs" data-k="martillo" style="left:18.8%;top:34.4%;width:13.1%;height:50.7%" aria-label="Martillo"><i class="box"></i><i class="pin">+</i><span class="lbl">Martillo · Seguridad</span></button>
+  <button class="hs" data-k="cizalla" style="left:80.6%;top:66.2%;width:10%;height:68%" aria-label="Cizalla"><i class="box"></i><i class="pin">+</i><span class="lbl">Cizalla · Pedir uso</span></button>
+  <button class="hs" data-k="alicate" style="left:92.2%;top:73.4%;width:8%;height:31.9%" aria-label="Alicate"><i class="box"></i><i class="pin">+</i><span class="lbl">Alicate · Proyectos</span></button>
+  <button class="hs" data-k="prensa" style="left:15.4%;top:84.5%;width:8%;height:22.9%" aria-label="Prensa"><i class="box"></i><i class="pin">+</i><span class="lbl">Prensa · Dónde estamos</span></button>
+  <button class="hs" data-k="cartel" style="left:51%;top:61.9%;width:44.8%;height:48.3%" aria-label="Cartel UTEC Garage"><i class="box"></i><i class="pin">+</i><span class="lbl">Cartel · Cómo empezar</span></button>
+ </div>
+ <div class="herotip"><div class="tip" id="tip"></div><p class="hint">Toca cualquier herramienta del tablero para explorar</p></div>
+</div>
 
-            <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+<section class="intro"><div class="wrap">
+ <h1>¿Qué es UTEC Garage?</h1>
+ <p class="txt">UTEC Garage es un laboratorio de innovación y prototipado donde los estudiantes pueden experimentar, construir y dar vida a sus ideas con el apoyo de herramientas especializadas.</p>
+ <div class="icon-cards">
+  <a class="icon-card" href="equipos.html">🔧<p>Equipos de prototipado<small>Ver catálogo</small></p></a>
+  <a class="icon-card" href="electronica.html">⚡<p>Componentes electrónicos<small>Pedir préstamo</small></p></a>
+  <a class="icon-card" href="nosotros.html#contacto">📚<p>Apoyo técnico<small>Contactar al equipo</small></p></a>
+ </div>
+</div></section>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="equipos.html">Equipos</a></li>
-                <li><a href="electronica.html">Electrónica</a></li>
-                <li><a href="seguridad.html">Políticas de Seguridad</a></li>
-                <li><a href="nosotros.html">Sobre Nosotros</a></li>
-                <li><a href="https://affluences.com/en/sites/makerspaces-utec" class="btn-reservar">Reservar</a></li>
-            </ul>
-        </nav>
+<section class="blk"><div class="wrap">
+ <h2 class="c">¿Qué necesitas hacer hoy?</h2>
+ <p class="lead c">Accesos rápidos a lo que más se usa.</p>
+ <div class="quick">
+  <a href="https://affluences.com/en/sites/makerspaces-utec" target="_blank" rel="noopener">Reservar mesa<small>en Affluences</small></a>
+  <a href="solicitudes.html?f=prestamo">Pedir un préstamo<small>con tu carnet vigente</small></a>
+  <a href="solicitudes.html?f=maquina">Usar una máquina<small>qué hacer antes de usarla</small></a>
+  <a href="solicitudes.html?f=falla">Reportar una falla<small>avisa al equipo</small></a>
+ </div>
+</div></section>
 
-    </header>
+<section class="blk w" id="empezar"><div class="wrap">
+ <h2 class="c">Cómo empezar</h2>
+ <p class="lead c">Cuatro pasos antes de empezar a prototipar.</p>
+ <div class="steps">
+  <a class="step" href="seguridad.html"><div class="n">1</div><h3>Conoce las normas de seguridad</h3><p>Lee la guía de seguridad y EPP.</p></a>
+  <a class="step" href="seguridad.html#practica"><div class="n">2</div><h3>Aprueba la inducción</h3><p>Practica y rinde la evaluación (14/20).</p></a>
+  <a class="step" href="https://affluences.com/en/sites/makerspaces-utec" target="_blank" rel="noopener"><div class="n">3</div><h3>Reserva tu mesa</h3><p>Elige tu horario en Affluences.</p></a>
+  <a class="step" href="equipos.html"><div class="n">4</div><h3>Empieza a prototipar 🚀</h3><p>Elige tu equipo y avisa al responsable.</p></a>
+ </div>
+</div></section>
 
-    <!-- Aquí empieza el contenido principal -->
-    <img src="images/Main Garage.png" alt="Garage principal" class="main-img">
-    <!--<p style="font-size: 28px; text-align: center;"><i>El espacio para crear, prototipar y transformar tus ideas en proyectos reales.</i></p>
-    <br><br>-->
-    <hr style="width: 95%; margin: auto;">
-    <br><br>
+<section class="blk"><div class="wrap">
+ <h2 class="c">Explora nuestros recursos</h2>
+ <p class="lead c">Todo el Garage en cuatro secciones.</p>
+ <div class="res-cards">
+  <div class="res"><h3>Equipos</h3><p>Conoce las máquinas y herramientas disponibles.</p><a class="btn pri" href="equipos.html">Ver más</a></div>
+  <div class="res"><h3>Componentes</h3><p>Explora nuestra biblioteca de componentes electrónicos.</p><a class="btn pri" href="electronica.html">Ver más</a></div>
+  <div class="res"><h3>Seguridad</h3><p>Infórmate sobre las normas de seguridad del Garage.</p><a class="btn pri" href="seguridad.html">Ver más</a></div>
+  <div class="res"><h3>Sobre Nosotros</h3><p>Conoce el propósito y visión detrás del Garage.</p><a class="btn pri" href="nosotros.html">Ver más</a></div>
+ </div>
+</div></section>
 
-    <main class="index-container">
-        <!-- ¿Qué es UTEC Garage? -->
+<section class="blk w" id="encuentranos"><div class="wrap">
+ <h2 class="c">Encuéntranos</h2>
+ <p class="lead c">UTEC Garage tiene dos espacios en la Universidad de Ingeniería y Tecnología (UTEC).</p>
+ <div class="spaces"><div class="space"><b>Garage L107</b><span>1er piso · Fase 2</span></div><div class="space"><b>Garage Sótano -1</b><span>Sótano -1 · Fase 1</span></div></div>
+ <p class="hint" style="margin-bottom:10px">Mapa: Garage L107</p>
+ <iframe class="map" loading="lazy" title="Mapa de UTEC Garage" src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d487.5839293712685!2d-77.0210461951799!3d-12.134618636674974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2spe!4v1757613501765!5m2!1ses-419!2spe"></iframe>
+</div></section>
 
-        <h1>¿Qué es UTEC Garage?</h1><br>
-        <p>
-            UTEC Garage es un laboratorio de innovación y prototipado donde los estudiantes pueden
-            experimentar, construir y dar vida a sus ideas con el apoyo de herramientas especializadas.
-        </p><br><br>
-        <div class="icon-cards">
-            <div class="icon-card">
-                🔧 <p>Equipos de prototipado</p>
-            </div>
-            <div class="icon-card">⚡ <p>Componentes electrónicos</p>
-            </div>
-            <div class="icon-card">📚 <p>Apoyo técnico</p>
-            </div>
-        </div>
+</main>
+<script src="js/app.js"></script>
+<script>
 
-        <!-- Explora nuestros recursos -->
-        <br><br>
-        <h2>Explora nuestros recursos</h2>
-        <div class="resource-cards">
-            <div class="resource-card">
-                <h3>Equipos</h3>
-                <p>Conoce las máquinas y herramientas disponibles.</p>
-                <a href="equipos.html" class="btn-secondary">Ver más</a>
-            </div>
-            <div class="resource-card">
-                <h3>Componentes</h3>
-                <p>Explora nuestra biblioteca de componentes electrónicos.</p>
-                <a href="electronica.html" class="btn-secondary">Ver más</a>
-            </div>
-            <div class="resource-card">
-                <h3>Seguridad</h3>
-                <p>Infórmate sobre las normas de seguridad del Garage.</p>
-                <a href="seguridad.html" class="btn-secondary">Ver más</a>
-            </div>
-            <div class="resource-card">
-                <h3>Sobre Nosotros</h3>
-                <p>Conoce el proposito y visión detrás del Garage.</p>
-                <a href="nosotros.html" class="btn-secondary">Ver más</a>
-            </div>
-        </div>
+const HS={
+ sierra:['Sierras y herramientas de corte','Caladora, amoladora, sierras cinta y más. Requiere el módulo de Corte.','equipos.html?c=Corte','Ver equipos de corte'],
+ taladro:['Taladros y máquinas de poder','Taladro de banco, inalámbrico, fresador y esmeril.','equipos.html?c=Máquinas de Poder','Ver máquinas de poder'],
+ destornillador:['Componentes electrónicos','Arduino, ESP32, sensores y motores para tus prototipos.','electronica.html','Ver componentes'],
+ martillo:['Herramientas manuales y seguridad','Aprende a usar bien las herramientas y el EPP antes de empezar.','seguridad.html#herramientas','Ver guía de seguridad'],
+ cizalla:['¿Quieres usar una máquina?','Avisa siempre al responsable, usa tu EPP y llena el formulario de uso de equipos.','solicitudes.html?f=maquina','Cómo usar un equipo'],
+ alicate:['Proyectos hechos en el Garage','Mira lo que construyeron otros estudiantes y publica el tuyo.','proyectos.html','Ver proyectos'],
+ prensa:['Dónde estamos y cómo contactarnos','Dos espacios: Garage L107 (Fase 2) y Garage Sótano -1 (Fase 1).','nosotros.html#contacto','Ver contacto y mapa'],
+ cartel:['Bienvenido a UTEC Garage','Cuatro pasos para empezar a prototipar.','#empezar','Cómo empezar']};
+const tip=$('#tip'),keys=Object.keys(HS),hs=$$('.hs');let auto=true,i=0;
+function show(k,user){const h=HS[k];hs.forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ tip.innerHTML=`<div><div class="t1">${h[0]}</div><div class="t2">${h[1]}</div></div><a class="btn pri" href="${h[2]}">${h[3]} →</a>`;tip.classList.remove('pop');void tip.offsetWidth;tip.classList.add('pop');if(user)auto=false}
+hs.forEach(b=>{b.addEventListener('click',()=>show(b.dataset.k,true));b.addEventListener('mouseenter',()=>{if(innerWidth>900)show(b.dataset.k,true)})});
+show('cartel');
+setInterval(()=>{if(!auto||document.hidden)return;i=(i+1)%keys.length;show(keys[i])},3200);
+const hero=$('#hero');
+if(matchMedia('(hover:hover)').matches&&innerWidth>900){
+ hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hero.style.transform=`perspective(1200px) rotateY(${x*3}deg) rotateX(${-y*3}deg)`});
+ hero.addEventListener('mouseleave',()=>hero.style.transform='')}
 
-        <br><br>
-        <h2>Cómo empezar</h2>
-        <div class="steps-container">
-            <div class="step">1️⃣ <p>Conoce las normas de seguridad</p>
-            </div>
-            <div class="step">2️⃣ <p>Reserva tu mesa</p>
-            </div>
-            <div class="step">3️⃣ <p>Empieza a prototipar 🚀</p>
-            </div>
-        </div>
-        </section>
-
-        <!-- Encuéntranos -->
-        <br><br>
-        <h2>Encuéntranos</h2>
-        <p>Nos encontramos en el 1er Piso, en la Torre 2 de UTEC, en el <strong>Laboratorio L107</strong>,
-            Universidad de Ingeniería y Tecnología (UTEC).</p>
-        <div class="index-container">
-            <!-- Google Maps Embed -->
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d487.5839293712685!2d-77.0210461951799!3d-12.134618636674974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2spe!4v1757613501765!5m2!1ses-419!2spe"
-                width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
-            </iframe>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-logo">
-                <img src="images/logoUTEC.png" alt="Logo UTEC">
-                <p>UTEC Garage - Innovación y Prototipado</p>
-                <p>Jiron Medrano Silva 165, Barranco, Lima</p>
-            </div>
-
-            <div class="footer-links">
-                <h4>Enlaces</h4>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="equipos.html">Equipos</a></li>
-                    <li><a href="seguridad.html">Políticas de Seguridad</a></li>
-                    <li><a href="nosotros.html">Sobre Nosotros</a></li><br>
-                    <li><a href="https://affluences.com/en/sites/makerspaces-utec" class="btn-reservar">Reservar</a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="footer-contact">
-                <h4>Contacto</h4>
-                <p>Email: <a href="mailto:utecgarage@utec.edu.pe" style="color: lightblue;">garage@utec.edu.pe</a>
-                </p>
-                <p>Responsables de Laboratorio: </p>
-                <ul style="padding-left: 20px;">
-                    <li><a href="mailto:rcastro@utec.edu.pe" style="color: lightblue;">rcastro@utec.edu.pe</a></li>
-                    <li><a href="mailto:avasqueze@utec.edu.pe" style="color: lightblue;">avasqueze@utec.edu.pe</a>
-                    </li>
-                </ul><br>
-                <p> Departamento de Ingenieria Mecánica y de la Energía </p>
-
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>© 2025 UTEC Garage. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-    <script src="script.js"></script>
+</script>
 </body>
-
 </html>
